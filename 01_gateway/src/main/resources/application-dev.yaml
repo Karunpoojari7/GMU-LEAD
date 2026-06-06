@@ -1,0 +1,56 @@
+# =====================================
+# JWT CONFIGURATION
+# =====================================
+
+jwt:
+  # User JWT secret
+  secret: qwertyuiopasfhjvsahjdsvfdvnjkndfkjvjdkfnvklnklfdvkjndfkjvnjkdnfjkvnkldfnvklndklfnvkldfnvklndklfnvdf
+  # User access token
+  access:
+    expiration: 900000     # 15 min
+  # Gateway internal token
+  internal:
+    expiration: 300000     # 5 min
+
+
+
+security:
+  publicEndpoints:
+    - /api/auth/login
+    - /api/auth/refresh
+    - /api/auth/logout
+
+# =====================================
+# GATEWAY ROUTING
+# =====================================
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+        # ==========================
+        # AUTH SERVICE
+        # ==========================
+
+            - id: auth-service
+
+              uri: http://localhost:8081
+
+              predicates:
+                - Path=/api/auth/**
+
+
+
+        # ==========================
+        # LEAD SERVICE
+        # ==========================
+
+            - id: lead-service
+
+              uri: http://localhost:8082
+
+              predicates:
+                - Path=/api/leads/**

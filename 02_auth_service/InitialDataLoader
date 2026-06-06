@@ -1,0 +1,7 @@
+CREATE TABLE employee_sequence (
+    id BIGINT PRIMARY KEY,
+    next_value BIGINT NOT NULL
+);
+
+INSERT INTO employee_sequence(id, next_value)
+VALUES (1, 1);
